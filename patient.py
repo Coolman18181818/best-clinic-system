@@ -100,7 +100,14 @@ def update_info(ID):
         # find patient Information for the patient that user logged in.
         if int(patientInfo[i][0]) == ID:
             # select the information witch user want to update and ask the specific question.
-            user = int(input("\nWhat would you like to Update?\n1.Name\n2.Password\n3.Age\n4.Contact Number\n5.Address\n6.Abort\nYour Choice:").strip())
+            choice = input("\nWhat would you like to Update?\n1.Name\n2.Password\n3.Age\n4.Contact Number\n5.Address\n6.Abort\nYour Choice:").strip()
+            if choice == "6":
+                print("Bringing you back...")
+                break
+            if not choice.isdigit():
+                print("Invalid service choice.")
+                break
+            user = int(choice)
             match user:
                 case 1:
                     update = input("\nEnter Patient Name:").strip()
@@ -144,7 +151,7 @@ def view_payment(ID):
     for payment in payments:
         print(f"{payment[0]}\t\t{payment[1]}\t\t{payment[2]}")
         # if the payment has not payed yet then add the amount to total amount.
-        if payment[2] == "No":
+        if payment[2] == "No" and payment[1].isdigit():
             totalAmount += int(payment[1])
 
     if totalAmount == 0:

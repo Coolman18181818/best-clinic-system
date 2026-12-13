@@ -198,10 +198,9 @@ def Updateindividual(individual):
                         print("="*30)
                         confirm = input(f"System will be overwrite {info[user]} with {update}.\n1.Confirm\n2.Abort\nAre you sure?:").strip()
                         match confirm:
-                            case "1": #removing old value from the file, updating the new info then rewriting it back into it
-                                readfile.remove([info[0], info[1], info[2], info[3], info[4], info[5]])
+                            case "1": #info points at this record inside readfile, so update it in place then rewrite the file
+                                #(works for patients with 6 fields and doctors/nurses with 4 fields)
                                 info[user] = update
-                                readfile.append([info[0], info[1], info[2], info[3], info[4], info[5]])
                                 fileManager.writeFile(file, readfile)
                                 print("Updated")
                                 break
@@ -352,6 +351,10 @@ def cancelAppointment(patientId, doctorId, patientName, doctorName):
         Appointment_fuction(patientId, doctorId, patientName, doctorName)
         return
     cancelNumber = int(cancelNumber)
+    if cancelNumber < 1 or cancelNumber > len(myAppointments):
+        print(f"Error: Appointment number {cancelNumber} does not exist.")
+        Appointment_fuction(patientId, doctorId, patientName, doctorName)
+        return
 
     print(f"Cancel Appointment at [{myAppointments[cancelNumber - 1][2]}] for Patient [{myAppointments[cancelNumber - 1][0]}] and Doctor [{myAppointments[cancelNumber - 1][1]}] successfully.")
     Appointments.remove(myAppointments[cancelNumber - 1])#minus one is because the id we give the appointment starts from 1 while python index starts with 0. so its to balance it out
@@ -389,10 +392,10 @@ def paymentfuction(userid):
                 price = input("How much does the patient has to pay?").strip()
                 if price == "":
                     print("Error:Price cannot be blank.")
-                    
+                    continue
                 elif price.isdigit() == False:
                     print("Error:Price must be number.")
-                    
+                    continue
                 paymentList = fileManager.readFile("patient_payments/"+ str(userid) +".txt")
                 id = 0
                 for payment in paymentList:
@@ -448,14 +451,14 @@ def viewpayment(info):
     paymentList = fileManager.readFile("patient_payments/"+ str(info[0]) +".txt")
 
     print("\n" + "=" * 24 + " Payment " + "=" * 24)
-    print(f"Patient name: {info[1]}\n{"-"*57}")
+    print(f"Patient name: {info[1]}\n" + "-"*57)
     print("PaymentID\tAmount(RM)\tSettled Payment")
     for payment in paymentList:
         print(f"{payment[0]}\t\t{payment[1]}\t\t{payment[2]}")#print every payment in a table
 
     totalamount = 0
     for payment in paymentList:
-        if payment[2] == "No": #adding the price amount of the payment that have not been paid
+        if payment[2] == "No" and payment[1].isdigit(): #adding the price amount of the payment that have not been paid
             totalamount += int(payment[1])
     if totalamount == 0:
         print(f"{info[1]} has no outstanding payment.")

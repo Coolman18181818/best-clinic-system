@@ -29,7 +29,7 @@ Enter Your Role:
 
 ## Run it
 
-Requires Python 3.8 or later. From the repository root:
+Requires Python 3.10 or later (uses `match` statements). From the repository root:
 
 ```bash
 python main.py

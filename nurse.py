@@ -87,8 +87,9 @@ def record_patient_observation(id): #this code is to keep adding new observation
     if blood_pressure == "":
         print("Error:Blood Pressure cannot be empty!")
         return
-    elif not blood_pressure.isdigit():
-        print("Error:Blood Pressure must be number.")
+    elif not all(part.isdigit() for part in blood_pressure.split("/")) or blood_pressure.count("/") > 1:
+        # accepts a single number (120) or systolic/diastolic (120/80)
+        print("Error:Blood Pressure must be a number like 120 or 120/80.")
         return
     
     pulse_rate = input("Enter Pulse Rate (💓): ").strip()
@@ -103,8 +104,9 @@ def record_patient_observation(id): #this code is to keep adding new observation
     if temperature == "":
         print("Error:Temperature cannot be empty!")
         return
-    elif not temperature.isdigit():
-        print("Error:Temperature must be number.")
+    elif not temperature.replace(".", "", 1).isdigit():
+        # accepts whole numbers (37) and decimals (36.5)
+        print("Error:Temperature must be a number like 37 or 36.5.")
         return
     
     symptoms = input("Enter Symptoms (🩺): ").strip()
@@ -140,8 +142,14 @@ def view_patient_medical_records(id): #To view Medical History such as, history 
         print("ID: ",medical_record[0],"\nProblem:",medical_record[1],"\nAfter Care:",medical_record[3],"\nPrice:",medical_record[4],"\nDate:",medical_record[5])
 
 def administer_medicine(id): #Record nurse gave medicine to patient
-    print(f"\n{"=" *12} Administer Medicine {"=" *12}")
-    ID = input("Enter Patient ID: ")
+    print("\n" + "=" * 12 + " Administer Medicine " + "=" * 12)
+    ID = input("Enter Patient ID: ").strip()
+    if ID == "" or not ID.isdigit():
+        print("Error:Patient ID must be number.")
+        return
+    if not any(p[0] == ID for p in fileManager.readFile("patient.txt")):
+        print(f"Error:Patient ID {ID} does not exist.")
+        return
 
     Medicine = input("Medicine Type: ")
     if Medicine == "":

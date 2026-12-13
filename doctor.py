@@ -65,7 +65,7 @@ def view_patient_medical_records(id):
     MedicalRecords = fileManager.readFile("patient_medical_records/" + str(PatientID) + ".txt") #read file from "patient_medical_records.txt" and save data in MedicalRecords and record in fileManager
     print ("="*30, "Patient", "="*30)
     for MedicalRecord in MedicalRecords:
-        print("Patient ID:", MedicalRecord[0].ljust(3), "Patient Problem:", MedicalRecord[1].ljust(3), "Patient Details:", MedicalRecord[2].ljust(9), "Price:", MedicalRecord[3].ljust(5), "Date:", MedicalRecord[4].rjust(5)) #if the id is matched
+        print("Patient ID:", MedicalRecord[0].ljust(3), "Problem:", MedicalRecord[1].ljust(10), "Details:", MedicalRecord[2].ljust(12), "Plan:", MedicalRecord[3].ljust(10), "Price:", MedicalRecord[4].ljust(6), "Date:", MedicalRecord[5] if len(MedicalRecord) > 5 else "") #if the id is matched
         found = True
     if not found:
         print("Patient don't have medical records.")
@@ -99,7 +99,7 @@ def UpdatePatientRecords(id):
     elif Price.isdigit()==False:
         print("Please enter again!")
         return
-    Date=input("Enter the date (eg: 24/4/25):")
+    Date=input("Enter the date (eg: 24/04/25):")
     if not fileManager.checkDate(Date): #if the format  is not following the format in fileManager, it will return to the main menu
         print("Please enter again!")
         return
